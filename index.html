@@ -3880,7 +3880,7 @@ body.modal-open{ overflow:hidden }
 }
 
 /* ════════════════════════════════════════════════════════════════════
-   THEMES · 3 modos — activados con body[data-theme]
+   TEMA · Vino Índice — modo unico, fijo en <body data-theme="mode-2">
    ──────────────────────────────────────────────────────────────────
    Los 3 comparten la misma piel institucional (vino + oro, glass);
    lo que cambia entre modos es la ESTRUCTURA del layout.
@@ -3890,14 +3890,6 @@ body.modal-open{ overflow:hidden }
    Mode 3 · Vino moderno       (dock flotante inferior + header compacto)
    ════════════════════════════════════════════════════════════════ */
 
-/* Transición global suave al cambiar de modo */
-body, body *{
-  transition:background-color .45s ease, color .45s ease,
-             border-color .45s ease, box-shadow .45s ease;
-}
-/* Pero no transicionar gradientes (hace flicker) */
-body, .header, .footer, .tab, .summary-card, .cnstl-net-card, .kpi, .card,
-.cnstl-hero, .cnstl-kpi{ transition:none !important }
 
 /* ════════════════════════════════════════════════════════════════
    MODE 2 · Vino Índice
@@ -3984,95 +3976,9 @@ body[data-theme="mode-2"] .error-box{max-width:1280px}
 /* En impresión el corrimiento lateral no aplica */
 body.is-printing[data-theme="mode-2"]{padding-left:0 !important}
 
-/* ════════════════════════════════════════════════════════════════
-   MODE 3 · Vino Moderno
-   ──────────────────────────────────────────────────────────────
-   Misma piel que el modo 1 (vino + oro, glass institucional) pero
-   con estructura de app moderna: dock flotante inferior, header
-   compacto de una línea y KPIs fundidos en franja continua.
-   Todo lo demás (cards, chips, colores, redes) hereda del modo 1.
-   ════════════════════════════════════════════════════════════ */
-
-/* ── NAVEGACIÓN MODO 3 · dock flotante inferior ── */
-body[data-theme="mode-3"]{padding-bottom:96px}
-body[data-theme="mode-3"] .tabs{
-  position:fixed;top:auto;bottom:16px;left:50%;transform:translateX(-50%);
-  width:max-content;max-width:calc(100vw - 20px);
-  margin:0;padding:.45rem;z-index:70;
-  flex-wrap:nowrap;gap:.25rem;overflow-x:auto;
-  border-bottom:none;border:1px solid rgba(212,168,75,.32);
-  border-radius:999px;
-  background:linear-gradient(180deg, rgba(74,15,32,.94) 0%, rgba(44,8,20,.92) 100%);
-  backdrop-filter:blur(18px) saturate(150%);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);
-  box-shadow:
-    0 18px 48px rgba(0,0,0,.55),
-    0 0 24px rgba(212,168,75,.12),
-    inset 0 1px 0 rgba(255,255,255,.06);
-}
-body[data-theme="mode-3"] .tabs::-webkit-scrollbar{display:none}
-body[data-theme="mode-3"] .tab{
-  border-radius:999px;padding:.6rem 1.15rem;margin:0;
-  border-bottom:none;white-space:nowrap;flex:0 0 auto;
-}
-body[data-theme="mode-3"] .tab.active{
-  color:#f0c050;
-  background:rgba(212,168,75,.14);
-  text-shadow:0 0 12px rgba(212,168,75,.35);
-  box-shadow:inset 0 0 0 1px rgba(212,168,75,.40);
-}
-body[data-theme="mode-3"] .tab.active::after{display:none}
-
-/* Header mínimo: barra compacta de una sola línea, estilo app */
-body[data-theme="mode-3"] .header{padding:.75rem 2.5rem}
-body[data-theme="mode-3"] .header-text h1{font-size:1.05rem}
-body[data-theme="mode-3"] .header-text p{display:none}
-body[data-theme="mode-3"] .header-icon{
-  width:38px;height:38px;border-radius:9px;font-size:.8rem;
-}
-
-/* KPIs como franja continua (stat strip) — hairlines en vez de tarjetas */
-body[data-theme="mode-3"] .kpi-row{gap:0}
-body[data-theme="mode-3"] .kpi{border-radius:0 !important}
-body[data-theme="mode-3"] .kpi:first-child{border-radius:14px 0 0 14px !important}
-body[data-theme="mode-3"] .kpi:last-child{border-radius:0 14px 14px 0 !important}
-body[data-theme="mode-3"] .kpi + .kpi{border-left:none !important}
-body[data-theme="mode-3"] .kpi:hover{transform:none !important}
-@media (max-width: 880px){
-  body[data-theme="mode-3"] .kpi-row{gap:1rem}
-  body[data-theme="mode-3"] .kpi{border-radius:14px !important}
-  body[data-theme="mode-3"] .kpi + .kpi{border-left:1px solid var(--border) !important}
-}
-
-/* En impresión el dock no aplica */
-body.is-printing[data-theme="mode-3"]{padding-bottom:0 !important}
-
-/* ════════════════════════════════════════════════════════════════
-   Theme toggle button — diseñado para verse premium en los 3 modos
-   ════════════════════════════════════════════════════════════ */
-.theme-toggle{
-  position:relative;overflow:hidden;
-  transition:transform .25s ease, border-color .25s ease !important;
-}
-.theme-toggle:hover{transform:translateY(-1px) !important}
-.theme-toggle::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg, transparent, rgba(212,168,75,.08), transparent);
-  opacity:0;transition:opacity .25s ease;pointer-events:none;
-}
-.theme-toggle:hover::before{opacity:1}
-.theme-label{display:inline-flex;align-items:center;gap:.35rem;font-variant-numeric:tabular-nums}
-#themeNum{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:20px;height:20px;border-radius:50%;
-  background:rgba(201,146,42,.22);color:#f0c050;
-  border:1px solid rgba(201,146,42,.50);
-  font-size:.72rem;font-weight:800;
-  box-shadow:0 0 0 2px rgba(212,168,75,.10);
-}
 </style>
 </head>
-<body>
+<body data-theme="mode-2">
 
 <!-- HEADER -->
 <header class="header">
@@ -4085,10 +3991,6 @@ body.is-printing[data-theme="mode-3"]{padding-bottom:0 !important}
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn btn-outline theme-toggle" id="themeToggle" type="button" title="Cambiar modo visual">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
-        <span class="theme-label">Modo <span id="themeNum">1</span></span>
-      </button>
       <button class="btn btn-outline" id="refreshBtn" onclick="fetchAll()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
         Actualizar
@@ -4104,7 +4006,7 @@ body.is-printing[data-theme="mode-3"]{padding-bottom:0 !important}
   <button class="tab" data-tab="estimaciones" role="tab">Estimaciones</button>
   <a class="tab tab-link" href="https://attrapi.github.io/suministro_de_riel/" target="_blank" rel="noopener">Adquisición de Riel <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
   <a class="tab tab-link" href="https://repositorio-documental.pages.dev/index.html" target="_blank" rel="noopener">Repositorio Normativo <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-  <a class="tab tab-link" href="https://contrato-riel-076-a-p-2025.com/" target="_blank" rel="noopener">Contrato-Riel-076-A-P-2025 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  <a class="tab tab-link" href="https://contrato-riel-076-a-p-2025.com/" target="_blank" rel="noopener">Neuro Riel <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
   <button class="tab" data-tab="dicco" role="tab">DICCO</button>
 </nav>
 
@@ -5940,36 +5842,6 @@ function showToast(msg, type = 'info') {
   clearTimeout(t._tm);
   t._tm = setTimeout(() => t.classList.remove('show'), 4000);
 }
-
-// ══════════════════════════════════════════════════════════════
-// THEME TOGGLE · 3 modos institucionales (clásico → índice lateral → dock)
-// ══════════════════════════════════════════════════════════════
-(function setupTheme(){
-  const btn = document.getElementById('themeToggle');
-  if (!btn) return;
-  const numEl = document.getElementById('themeNum');
-  const NAMES = { 1: 'Vino institucional', 2: 'Vino índice', 3: 'Vino moderno' };
-  const apply = (mode) => {
-    document.body.setAttribute('data-theme', 'mode-' + mode);
-    if (numEl) numEl.textContent = mode;
-    btn.title = `Modo ${mode} · ${NAMES[mode]} · click para cambiar`;
-    try { localStorage.setItem('spac-theme', String(mode)); } catch(e){}
-    // Re-render redes para recalcular fills SVG sobre el nuevo fondo
-    if (typeof renderResumen2 === 'function' && (window.bData?.length || window.eData?.length)) {
-      try { renderResumen2(); } catch(e){}
-    }
-  };
-  // Hidrata desde localStorage
-  let current = 1;
-  try { current = parseInt(localStorage.getItem('spac-theme') || '1', 10) || 1; } catch(e){}
-  if (![1,2,3].includes(current)) current = 1;
-  apply(current);
-  btn.addEventListener('click', () => {
-    current = current >= 3 ? 1 : current + 1;
-    apply(current);
-    showToast(`Modo ${current} · ${NAMES[current]}`, 'info');
-  });
-})();
 
 // ══════════════════════════════════════════════════════════════
 // TABS
