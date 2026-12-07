@@ -487,6 +487,25 @@ body{
 .card-head h3{font-family:'Roboto',system-ui,sans-serif;font-size:.95rem;font-weight:700;color:#f6efe1;letter-spacing:-.01em}
 .card-head p{font-size:.72rem;color:var(--text3);margin-top:.15rem}
 
+/* INFORME DE RIEL · embed */
+.riel-embed-wrap{
+  position:relative;width:100%;background:rgba(0,0,0,.18);
+  min-height:420px;height:calc(100vh - 290px);
+}
+.riel-embed{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:0;display:block;background:#fff;
+}
+.riel-embed-foot{
+  padding:.65rem 1.3rem;border-top:1px solid var(--border);
+  font-size:.72rem;color:var(--text3);background:rgba(0,0,0,.14);
+}
+.riel-embed-foot a{color:var(--gold-light);font-weight:600;text-decoration:none}
+.riel-embed-foot a:hover{text-decoration:underline}
+@media (max-width:768px){
+  .riel-embed-wrap{height:calc(100vh - 240px);min-height:340px}
+}
+
 .chart-wrap-detail{position:relative;width:100%}
 .chart-scroll-detail{overflow-y:auto;max-height:75vh;padding:.5rem .3rem}
 .chart-scroll-detail::-webkit-scrollbar{width:10px}
@@ -4295,20 +4314,32 @@ body.is-printing[data-theme="mode-3"]{padding-bottom:0 !important}
   <div class="section-head">
     <div>
       <h2>Informe de Riel</h2>
-      <p>Seguimiento y reporte de riel</p>
+      <p>Suministro de riel · seguimiento y reporte</p>
     </div>
+    <a class="btn btn-primary" href="https://attrapi.github.io/suministro_de_riel/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      Abrir en pestaña nueva
+    </a>
   </div>
 
   <div class="grid-1">
     <div class="card">
       <div class="card-head">
         <div>
-          <h3>Contenido en preparación</h3>
-          <p>Este apartado está listo para recibir información</p>
+          <h3>Suministro de riel</h3>
+          <p>attrapi.github.io/suministro_de_riel</p>
         </div>
       </div>
-      <div style="padding:2.5rem 1.4rem;text-align:center;color:var(--text3);font-style:italic">
-        Próximamente · aquí se mostrará el informe de riel
+      <div class="riel-embed-wrap">
+        <iframe
+          class="riel-embed"
+          src="https://attrapi.github.io/suministro_de_riel/"
+          title="Informe de suministro de riel"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="riel-embed-foot">
+        ¿No carga el informe? <a href="https://attrapi.github.io/suministro_de_riel/" target="_blank" rel="noopener">Ábrelo directamente aquí</a>.
       </div>
     </div>
   </div>
