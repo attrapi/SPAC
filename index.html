@@ -3901,11 +3901,11 @@ body.modal-open{ overflow:hidden }
    ════════════════════════════════════════════════════════════ */
 
 /* ── NAVEGACIÓN MODO 2 · índice lateral fijo ── */
-body[data-theme="mode-2"]{padding-left:232px}
+body[data-theme="mode-2"]{padding-left:248px}
 body[data-theme="mode-2"] .tabs{
-  position:fixed;top:0;left:0;bottom:0;width:232px;z-index:70;
-  margin:0;padding:1.1rem .9rem 1.2rem;
-  flex-direction:column;align-items:stretch;gap:.2rem;flex-wrap:nowrap;
+  position:fixed;top:0;left:0;bottom:0;width:248px;z-index:70;
+  margin:0;padding:1.1rem .8rem 1.2rem;
+  flex-direction:column;align-items:stretch;gap:.4rem;flex-wrap:nowrap;
   overflow-y:auto;
   background:linear-gradient(180deg, rgba(74,15,32,.96) 0%, rgba(44,8,20,.94) 100%);
   backdrop-filter:blur(14px) saturate(140%);
@@ -3922,17 +3922,44 @@ body[data-theme="mode-2"] .tabs::before{
   border-bottom:2px solid rgba(212,168,75,.45);
   text-shadow:0 0 12px rgba(212,168,75,.30);
 }
+
+/* Cada entrada del índice es una píldora: superficie propia, borde
+   definido y respuesta al hover/press para que se lea como clickeable. */
 body[data-theme="mode-2"] .tab{
   width:100%;justify-content:flex-start;text-align:left;
-  padding:.72rem .9rem;margin:0;
-  border-radius:8px;border-bottom:none;
-  border-left:3px solid transparent;
+  padding:.68rem .95rem;margin:0;
+  line-height:1.25;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:background .22s ease, border-color .22s ease, color .22s ease,
+             transform .18s cubic-bezier(.16,1,.3,1), box-shadow .22s ease;
 }
+/* Punto guía: apagado en reposo, encendido en la pestaña activa */
+body[data-theme="mode-2"] .tab::before{
+  content:'';flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.22);
+  transition:background .22s ease, box-shadow .22s ease;
+}
+body[data-theme="mode-2"] .tab:hover{
+  background:rgba(255,255,255,.085);
+  border-color:rgba(212,168,75,.38);
+  color:#fff;
+  transform:translateX(3px);
+  box-shadow:0 5px 16px -7px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07);
+}
+body[data-theme="mode-2"] .tab:hover::before{background:rgba(240,192,80,.6)}
+body[data-theme="mode-2"] .tab:active{transform:translateX(1px) scale(.985)}
 body[data-theme="mode-2"] .tab.active{
-  background:rgba(212,168,75,.12);
-  color:#f0c050;
+  background:linear-gradient(180deg, rgba(212,168,75,.22) 0%, rgba(212,168,75,.12) 100%);
+  border-color:rgba(212,168,75,.55);
+  color:#f7e4a8;
   text-shadow:0 0 12px rgba(212,168,75,.35);
-  border-left-color:#d4a84b;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.10);
+}
+body[data-theme="mode-2"] .tab.active::before{
+  background:#f0c050;box-shadow:0 0 9px rgba(240,192,80,.85);
 }
 body[data-theme="mode-2"] .tab.active::after{display:none}
 
@@ -3960,17 +3987,18 @@ body[data-theme="mode-2"] .error-box{max-width:1280px}
   body[data-theme="mode-2"]{padding-left:0}
   body[data-theme="mode-2"] .tabs{
     position:sticky;top:0;left:auto;bottom:auto;width:auto;
-    flex-direction:row;align-items:center;flex-wrap:wrap;
+    flex-direction:row;align-items:center;flex-wrap:wrap;gap:.4rem;
     overflow-y:visible;
-    padding:0 1rem;
+    padding:.7rem 1rem;
     border-right:none;border-bottom:1px solid rgba(255,255,255,.10);
     box-shadow:none;
   }
   body[data-theme="mode-2"] .tabs::before{display:none}
   body[data-theme="mode-2"] .tab{
-    width:auto;padding:.85rem 1rem;border-radius:8px 8px 0 0;
-    border-left:none;
+    width:auto;padding:.6rem .95rem;border-radius:999px;
   }
+  body[data-theme="mode-2"] .tab:hover{transform:translateY(-1px)}
+  body[data-theme="mode-2"] .tab:active{transform:translateY(0) scale(.985)}
 }
 
 /* En impresión el corrimiento lateral no aplica */
@@ -4007,6 +4035,7 @@ body.is-printing[data-theme="mode-2"]{padding-left:0 !important}
   <a class="tab tab-link" href="https://attrapi.github.io/suministro_de_riel/" target="_blank" rel="noopener">Adquisición de Riel <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
   <a class="tab tab-link" href="https://repositorio-documental.pages.dev/index.html" target="_blank" rel="noopener">Repositorio Normativo <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
   <a class="tab tab-link" href="https://contrato-riel-076-a-p-2025.com/" target="_blank" rel="noopener">Neuro Riel <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  <a class="tab tab-link" href="https://attrapi.github.io/bitacora-mitsubishi/" target="_blank" rel="noopener">Generador de Bitácora <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
   <button class="tab" data-tab="dicco" role="tab">DICCO</button>
 </nav>
 
