@@ -3901,10 +3901,15 @@ body.modal-open{ overflow:hidden }
    ════════════════════════════════════════════════════════════ */
 
 /* ── NAVEGACIÓN MODO 2 · índice lateral fijo ── */
-body[data-theme="mode-2"]{padding-left:248px}
+body[data-theme="mode-2"]{
+  --idx-w:248px;
+  padding-left:var(--idx-w);
+  transition:padding-left .34s cubic-bezier(.22,1,.36,1);
+}
 body[data-theme="mode-2"] .tabs{
   position:fixed;top:0;left:0;bottom:0;width:248px;z-index:70;
   margin:0;padding:1.1rem .8rem 1.2rem;
+  transition:transform .34s cubic-bezier(.22,1,.36,1);
   flex-direction:column;align-items:stretch;gap:.4rem;flex-wrap:nowrap;
   overflow-y:auto;
   background:linear-gradient(180deg, rgba(74,15,32,.96) 0%, rgba(44,8,20,.94) 100%);
@@ -3963,6 +3968,40 @@ body[data-theme="mode-2"] .tab.active::before{
 }
 body[data-theme="mode-2"] .tab.active::after{display:none}
 
+/* ── Índice colapsable ──
+   La flecha vive en el borde derecho del índice, arriba. Al contraer,
+   el panel se desliza fuera de pantalla y el contenido recupera el ancho;
+   la flecha se queda pegada al filo izquierdo para poder reabrirlo. */
+body[data-theme="mode-2"][data-idx="off"]{--idx-w:0px}
+body[data-theme="mode-2"][data-idx="off"] .tabs{transform:translateX(-100%)}
+
+#idxToggle{display:none}
+body[data-theme="mode-2"] #idxToggle{
+  display:flex;align-items:center;justify-content:center;
+  position:fixed;top:26px;left:var(--idx-w);z-index:80;
+  width:30px;height:30px;margin-left:-15px;
+  border-radius:50%;cursor:pointer;
+  border:1px solid rgba(212,168,75,.55);
+  background:linear-gradient(180deg,#5c1428 0%,#3a0a1b 100%);
+  color:#f0c050;padding:0;
+  box-shadow:0 4px 14px -4px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.10);
+  transition:left .34s cubic-bezier(.22,1,.36,1), background .2s ease,
+             border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+body[data-theme="mode-2"] #idxToggle:hover{
+  background:linear-gradient(180deg,#73192f 0%,#4a0f22 100%);
+  border-color:#d4a84b;
+  transform:scale(1.1);
+  box-shadow:0 6px 18px -5px rgba(0,0,0,.75), 0 0 0 4px rgba(212,168,75,.12);
+}
+body[data-theme="mode-2"] #idxToggle:active{transform:scale(.95)}
+body[data-theme="mode-2"] #idxToggle svg{
+  transition:transform .34s cubic-bezier(.22,1,.36,1);
+}
+/* Contraído: la flecha apunta a la derecha (abrir) y se despega del filo */
+body[data-theme="mode-2"][data-idx="off"] #idxToggle{margin-left:10px}
+body[data-theme="mode-2"][data-idx="off"] #idxToggle svg{transform:rotate(180deg)}
+
 /* Masthead centrado: marca apilada, acciones debajo */
 body[data-theme="mode-2"] .header{padding:1.8rem 2.5rem 1.4rem}
 body[data-theme="mode-2"] .header-inner{
@@ -3999,6 +4038,9 @@ body[data-theme="mode-2"] .error-box{max-width:1280px}
   }
   body[data-theme="mode-2"] .tab:hover{transform:translateY(-1px)}
   body[data-theme="mode-2"] .tab:active{transform:translateY(0) scale(.985)}
+  /* Sin índice lateral no hay nada que contraer */
+  body[data-theme="mode-2"] #idxToggle{display:none}
+  body[data-theme="mode-2"][data-idx="off"] .tabs{transform:none}
 }
 
 /* En impresión el corrimiento lateral no aplica */
@@ -4028,7 +4070,7 @@ body.is-printing[data-theme="mode-2"]{padding-left:0 !important}
 </header>
 
 <!-- TABS -->
-<nav class="tabs" role="tablist">
+<nav class="tabs" id="spacTabs" role="tablist">
   <button class="tab active" data-tab="resumen2" role="tab">Resumen</button>
   <button class="tab" data-tab="bitacoras" role="tab">Bitácoras de obra</button>
   <button class="tab" data-tab="estimaciones" role="tab">Estimaciones</button>
@@ -4038,6 +4080,11 @@ body.is-printing[data-theme="mode-2"]{padding-left:0 !important}
   <a class="tab tab-link" href="https://attrapi.github.io/bitacora-mitsubishi/" target="_blank" rel="noopener">Generador de Bitácora <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
   <button class="tab" data-tab="dicco" role="tab">DICCO</button>
 </nav>
+
+<!-- Contraer / expandir el índice lateral (solo modo 2) -->
+<button id="idxToggle" type="button" aria-controls="spacTabs" aria-expanded="true" aria-label="Contraer índice" title="Contraer índice">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
 
 <!-- ERROR -->
 <div class="error-box" id="errorBox" style="display:none"></div>
@@ -5899,6 +5946,31 @@ document.querySelectorAll('.tab[data-tab]').forEach(btn => {
     }
   });
 });
+
+// Contraer / expandir el índice lateral (modo 2). Recuerda la
+// preferencia para que la vista ancha persista entre recargas.
+(function () {
+  const btn = document.getElementById('idxToggle');
+  if (!btn) return;
+  const apply = (off) => {
+    document.body.setAttribute('data-idx', off ? 'off' : 'on');
+    btn.setAttribute('aria-expanded', off ? 'false' : 'true');
+    const label = off ? 'Expandir índice' : 'Contraer índice';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    // Las redes SVG se dibujan al ancho del contenedor: remítelas al
+    // terminar la transición para que ocupen el nuevo ancho.
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 360);
+  };
+  let off = false;
+  try { off = localStorage.getItem('spac-idx') === 'off'; } catch (e) {}
+  apply(off);
+  btn.addEventListener('click', () => {
+    off = document.body.getAttribute('data-idx') !== 'off';
+    apply(off);
+    try { localStorage.setItem('spac-idx', off ? 'off' : 'on'); } catch (e) {}
+  });
+})();
 
 // DICCO resumen: píldoras En proceso / Formalizado colapsables.
 // Cerradas por defecto — solo se ven los conteos; clic despliega los números.
